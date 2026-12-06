@@ -1,169 +1,233 @@
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { User, Briefcase, FolderGit2, ArrowUpRight } from 'lucide-react';
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { BrainCircuit, Database, LineChart, Code2 } from 'lucide-react';
+interface AboutTab {
+  id: string;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+  headline: string;
+  bio: string;
+  cards: { title: string; tag: string; detail: string }[];
+  footerNote: string;
+}
 
-const Features = [
-  { icon: <BrainCircuit className="w-5 h-5 md:w-6 md:h-6" />, title: "AI/ML Focus", desc: "Neural networks & agents." },
-  { icon: <Database className="w-5 h-5 md:w-6 md:h-6" />, title: "Data Pipelines", desc: "Scalable storage systems." },
-  { icon: <LineChart className="w-5 h-5 md:w-6 md:h-6" />, title: "BI Analytics", desc: "Actionable insights." },
-  { icon: <Code2 className="w-5 h-5 md:w-6 md:h-6" />, title: "Clean Code", desc: "Production quality repo." },
+const ABOUT_TABS: AboutTab[] = [
+  {
+    id: 'who-i-am',
+    label: 'Who I Am',
+    icon: User,
+    headline: 'AI/ML Engineer & Python Developer building end-to-end systems.',
+    bio: 'I specialize in taking machine learning, generative AI, and data systems from raw idea to live production. Across freelance client builds, industry work at Abhay Engineering, and independent quantitative research, I focus on measurable business outcomes—whether that means cutting operational errors by 90%, scaling apps to 5,500+ active users, or engineering leak-free trading models.',
+    cards: [
+      {
+        title: '20+ AI & Data Systems',
+        tag: 'Breadth',
+        detail:
+          'Production apps spanning Agentic AI, RAG, NLP, Computer Vision, Quant ML, and BI dashboards.',
+      },
+      {
+        title: 'Freelance & Industry',
+        tag: 'Execution',
+        detail:
+          'Delivered live systems for Upwork clients, Abhay Engineering, Pediatric Therapeutics, and JNV Vadnagar ATL.',
+      },
+      {
+        title: 'Kaggle Bronze Medalist',
+        tag: 'ML Craft',
+        detail:
+          'Strong grounding in feature engineering, purged validation, and deploying fast FastAPI + React products.',
+      },
+    ],
+    footerNote: 'Core Strengths: Agentic Workflows • Data Pipelines • Full-Stack AI • Business Intelligence',
+  },
+  {
+    id: 'work-experience',
+    label: 'Work & Experience',
+    icon: Briefcase,
+    headline: 'Hands-on delivery across Freelance AI/ML and Abhay Engineering.',
+    bio: 'My experience spans both fast-paced freelance engineering and B2B operations automation—combining backend AI pipelines, mobile/web frontends, and revenue-driving analytics.',
+    cards: [
+      {
+        title: 'Freelance AI/ML Engineer',
+        tag: 'Apr 2026 – Present',
+        detail:
+          'Built Upwork LLM, RAG, NLP & CV solutions; automated a trilingual (EN/HI/GU) news pipeline across 18 topics & 35 states; led React Native UI for Pediatric Therapeutics (5,500+ users).',
+      },
+      {
+        title: 'Abhay Engineering',
+        tag: 'Apr 2025 – May 2025',
+        detail:
+          'Deployed OrderEazy cutting manual errors by 90%, built a LangGraph B2B sales email agent (<15m replies), automated GeM tender alerts (14,000+ categories), and lifted revenue by 20%.',
+      },
+      {
+        title: 'Atal Tinkering Lab Mentor',
+        tag: 'JNV Vadnagar',
+        detail:
+          'Mentored school innovators through 56 hands-on technology and engineering projects from concept to working prototype.',
+      },
+    ],
+    footerNote: 'Track Record: 90% Error Reduction • +20% Monthly Revenue • 5,500+ Active App Users • 56 Mentored Projects',
+  },
+  {
+    id: 'all-work',
+    label: 'Projects & Domains',
+    icon: FolderGit2,
+    headline: '10+ real-world systems across 4 specialized engineering domains.',
+    bio: 'Beyond client and company engagements, I have built a full portfolio of specialized AI, quantitative finance, automation, and analytics products.',
+    cards: [
+      {
+        title: 'Quant & Financial AI',
+        tag: 'MarketIntel • FinBERT',
+        detail:
+          'MarketIntel AI (2,357+ NSE/BSE equities, 5-model LightGBM, DuckDB Lakehouse) and AI Stock News Sentiment (FinBERT + spaCy NER).',
+      },
+      {
+        title: 'Generative AI & Agents',
+        tag: 'Agents • RAG • Multimodal',
+        detail:
+          'LangGraph Email Automator, TailoredResume.ai (85%+ ATS match), EasyInterview (<500ms WebRTC + Gemini), and Smart Notes RAG PDF Tutor.',
+      },
+      {
+        title: 'Full-Stack, Mobile & BI',
+        tag: 'Apps • Data • Automation',
+        detail:
+          'NewsSnap Trilingual Shorts, OrderEazy BI, GeM Tender Tracker, FaceGeo Biometric Attendance, and 1.5M+ row Crop Production Analysis.',
+      },
+    ],
+    footerNote: 'Stack: Python • PyTorch • LightGBM • LangGraph • FastAPI • DuckDB • React / React Native • Docker',
+  },
 ];
 
 const About: React.FC = () => {
-  return (
-    <section id="about" className="py-20 md:py-32 bg-black/50 overflow-hidden">
-      <div className="container mx-auto px-8 md:px-16 lg:px-24">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-center md:text-left"
-          >
-            <h2 className="text-4xl md:text-6xl lg:text-7xl font-black mb-8 leading-tight uppercase tracking-tight">
-              A LIFELONG <br />
-              <span className="text-gradient">LEARNER.</span>
-            </h2>
-            <p className="text-gray-400 text-base md:text-lg leading-relaxed mb-6">
-              I am a Computer Science student at Parul University, effectively bridging the gap between theoretical AI concepts and real-world results. My expertise spans the entire AI spectrum—from extracting insights via Data Science to training advanced Machine Learning & Deep Learning models.
-            </p>
-            <p className="text-gray-400 text-base md:text-lg leading-relaxed mb-10">
-              Beyond building models, I specialize in MLOps and end-to-end pipelines, ensuring that intelligent systems are not just accurate but also scalable, reliable, and ready for production deployment.
-            </p>
+  const [activeTabId, setActiveTabId] = useState<string>(ABOUT_TABS[0].id);
+  const [isHovered, setIsHovered] = useState(false);
 
-            <div className="grid grid-cols-2 gap-4 md:gap-6 text-left">
-              {Features.map((f, i) => (
-                <div key={i} className="flex flex-col gap-2 p-4 glass rounded-2xl border-white/5">
-                  <div className="text-cyan-400">{f.icon}</div>
-                  <h4 className="font-bold text-sm md:text-base text-white">{f.title}</h4>
-                  <p className="text-[10px] md:text-xs text-gray-500 leading-snug">{f.desc}</p>
+  useEffect(() => {
+    if (isHovered) return;
+    const timer = setInterval(() => {
+      setActiveTabId((prev) => {
+        const idx = ABOUT_TABS.findIndex((t) => t.id === prev);
+        return ABOUT_TABS[(idx + 1) % ABOUT_TABS.length].id;
+      });
+    }, 1500);
+    return () => clearInterval(timer);
+  }, [isHovered]);
+
+  const activeTab =
+    ABOUT_TABS.find((item) => item.id === activeTabId) || ABOUT_TABS[0];
+
+  const scrollTo = (selector: string) => {
+    document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <section
+      id="about"
+      className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[71px] py-10 md:py-12"
+    >
+      <div
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        className="max-w-[1298px] mx-auto rounded-[32px] border border-[#e4e7ec] bg-[#f9fafb] p-6 sm:p-8 lg:p-10 shadow-sm overflow-hidden"
+      >
+        {/* Header + Interactive Tabs */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-6 border-b border-[#e4e7ec]">
+          <div className="flex flex-col gap-1">
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#fd853a]">
+              About Me
+            </span>
+            <h2 className="text-[30px] sm:text-[38px] md:text-[44px] font-semibold leading-none tracking-[-0.8px] text-[#344054]">
+              My Work &amp; <span className="text-[#fd853a]">Journey</span>
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 bg-white p-1.5 rounded-[28px] border border-[#e4e7ec]">
+            {ABOUT_TABS.map((tab) => {
+              const Icon = tab.icon;
+              const isSelected = tab.id === activeTab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTabId(tab.id)}
+                  className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-[24px] text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#171717] text-white shadow-sm'
+                      : 'text-[#667085] hover:text-[#171717] hover:bg-[#f2f4f7]'
+                  }`}
+                >
+                  <Icon
+                    className={`w-4 h-4 ${
+                      isSelected ? 'text-[#fd853a]' : 'text-current'
+                    }`}
+                  />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Dynamic Sliding About Body */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab.id}
+            initial={{ opacity: 0, x: 48 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -48 }}
+            transition={{ duration: 0.35, ease: 'easeInOut' }}
+            className="pt-6 flex flex-col gap-6"
+          >
+            {/* Narrative */}
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+              <div className="flex flex-col gap-2 max-w-[820px]">
+                <h3 className="text-[22px] sm:text-[26px] font-bold leading-snug text-[#171717]">
+                  {activeTab.headline}
+                </h3>
+                <p className="text-[15px] md:text-[16px] leading-[1.6] text-[#667085]">
+                  {activeTab.bio}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => scrollTo('#portfolio')}
+                className="self-start lg:self-end inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#fd853a] hover:bg-[#fb6514] text-white text-xs sm:text-sm font-semibold transition-colors shrink-0 cursor-pointer"
+              >
+                <span>View Projects</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* 3 Overview Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {activeTab.cards.map((card) => (
+                <div
+                  key={card.title}
+                  className="group rounded-[22px] bg-white border border-[#e4e7ec] hover:border-[#fd853a] p-5 flex flex-col gap-2.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[17px] font-bold text-[#171717] group-hover:text-[#fd853a] transition-colors">
+                      {card.title}
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#ffead5] text-[#fb6514] text-[11px] font-semibold shrink-0">
+                      {card.tag}
+                    </span>
+                  </div>
+                  <p className="text-[13.5px] md:text-[14px] leading-[1.55] text-[#667085]">
+                    {card.detail}
+                  </p>
                 </div>
               ))}
             </div>
+
+            {/* Subtle Footer Strip */}
+            <p className="text-xs sm:text-sm font-medium text-[#344054] pt-1">
+              {activeTab.footerNote}
+            </p>
           </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="relative hidden sm:flex justify-center items-center"
-          >
-            {/* Central highly stylized sphere container */}
-            <motion.div
-              className="relative w-64 h-64 md:w-80 md:h-80 flex items-center justify-center"
-              whileHover={{ scale: 1.05 }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
-            >
-              {/* Core Glow */}
-              <div className="absolute inset-0 bg-cyan-500/5 rounded-full blur-3xl animate-pulse" />
-
-              {/* Main Content Sphere */}
-              <div className="relative z-10 aspect-square glass rounded-full flex items-center justify-center p-8 md:p-12 border border-white/10 shadow-[0_0_50px_rgba(6,182,212,0.15)] group hover:border-cyan-500/30 transition-colors duration-500">
-                <div className="text-center">
-                  <div className="text-center relative z-10">
-                    <motion.div
-                      className="text-3xl md:text-5xl font-black mb-2 tracking-tighter italic relative inline-block py-2 px-1 cursor-default"
-                      initial={{ backgroundPosition: "0% 50%" }}
-                      animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
-                      transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
-                      whileHover={{ scale: 1.1, rotate: -2 }}
-                      style={{
-                        backgroundImage: "linear-gradient(to right, #06b6d4, #8b5cf6, #06b6d4)",
-                        backgroundSize: "200% auto",
-                        WebkitBackgroundClip: "text",
-                        WebkitTextFillColor: "transparent",
-                      }}
-                    >
-                      "Evolving"
-                    </motion.div>
-
-                    <motion.div
-                      className="text-[10px] md:text-sm text-gray-500 tracking-[0.3em] uppercase flex justify-center gap-[0.2em]"
-                      initial="hidden"
-                      whileInView="visible"
-                      viewport={{ once: true }}
-                      variants={{
-                        hidden: { opacity: 0 },
-                        visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.3 } }
-                      }}
-                    >
-                      {Array.from("Growth Mindset").map((char, i) => (
-                        <motion.span
-                          key={i}
-                          variants={{
-                            hidden: { opacity: 0, y: 10 },
-                            visible: { opacity: 1, y: 0 }
-                          }}
-                          className="hover:text-cyan-400 transition-colors duration-300 cursor-default"
-                        >
-                          {char === " " ? "\u00A0" : char}
-                        </motion.span>
-                      ))}
-                    </motion.div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Dense Orbital Field */}
-              {[...Array(6)].map((_, i) => (
-                <motion.div
-                  key={`orbit-${i}`}
-                  className="absolute inset-0 rounded-full border border-cyan-500/5 pointer-events-none"
-                  style={{
-                    rotateX: i * 30 + 15,
-                    rotateY: i * 60 + 15,
-                  }}
-                  animate={{ rotateZ: [0, 360] }}
-                  transition={{
-                    duration: 10 + i * 2,
-                    repeat: Infinity,
-                    ease: "linear",
-                    repeatType: "loop"
-                  }}
-                >
-                  <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-cyan-400/80 shadow-[0_0_8px_rgba(34,211,238,0.6)]" />
-                </motion.div>
-              ))}
-
-              {/* Floating Particles Cloud */}
-              {[...Array(12)].map((_, i) => {
-                const radius = 160 + Math.random() * 40;
-                const angle = (i / 12) * 2 * Math.PI;
-                return (
-                  <motion.div
-                    key={`particle-${i}`}
-                    className="absolute w-1 h-1 bg-violet-400/60 rounded-full pointer-events-none"
-                    initial={{ x: 0, y: 0, opacity: 0 }}
-                    animate={{
-                      x: [
-                        Math.cos(angle) * radius,
-                        Math.cos(angle + 0.5) * (radius + 20),
-                        Math.cos(angle) * radius
-                      ],
-                      y: [
-                        Math.sin(angle) * radius,
-                        Math.sin(angle + 0.5) * (radius + 20),
-                        Math.sin(angle) * radius
-                      ],
-                      opacity: [0.2, 0.8, 0.2],
-                      scale: [1, 1.5, 1]
-                    }}
-                    transition={{
-                      duration: 5 + Math.random() * 5,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                      delay: Math.random() * 2
-                    }}
-                    style={{ top: '50%', left: '50%', position: 'absolute' }}
-                  />
-                );
-              })}
-            </motion.div>
-          </motion.div>
-        </div>
+        </AnimatePresence>
       </div>
     </section>
   );
