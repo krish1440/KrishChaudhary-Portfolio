@@ -1,70 +1,74 @@
-
 import React from 'react';
-import { motion } from 'framer-motion';
-import { EXPERIENCE } from '../constants.tsx';
+import { EXPERIENCES } from '../data/portfolioData';
 
 const Experience: React.FC = () => {
   return (
-    <section id="experience" className="py-20 md:py-32 bg-black/60">
-      <div className="container mx-auto px-8 md:px-16 lg:px-24">
-        <div className="text-center mb-16 md:mb-24">
-          <h2 className="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight mb-6">PROFESSIONAL <span className="text-gradient">JOURNEY</span></h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-cyan-500 to-violet-500 mx-auto rounded-full" />
-        </div>
+    <section
+      id="experience"
+      className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[71px] py-10 md:py-14"
+    >
+      {/* Section Heading */}
+      <div className="flex items-center justify-center pb-8 md:pb-10 text-center">
+        <h2 className="text-[34px] sm:text-[44px] md:text-[52px] font-medium leading-none tracking-[-0.9px] text-[#344054]">
+          My <span className="text-[#fd853a]">Work Experience</span>
+        </h2>
+      </div>
 
-        <div className="relative border-l border-white/10 ml-2 md:ml-0 max-w-4xl mx-auto">
-          {EXPERIENCE.map((exp, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.2 }}
-              className="mb-12 md:mb-16 last:mb-0 relative pl-8 md:pl-12"
+      {/* Timeline Grid */}
+      <div className="max-w-[1298px] mx-auto relative flex flex-col gap-8 md:gap-10">
+        {EXPERIENCES.map((exp, idx) => {
+          const isLast = idx === EXPERIENCES.length - 1;
+          return (
+            <div
+              key={`${exp.company}-${idx}`}
+              className="grid grid-cols-1 md:grid-cols-[0.85fr_64px_1.35fr] items-start gap-3 md:gap-5"
             >
-              <div className="absolute left-0 top-0 -translate-x-1/2 w-4 h-4 md:w-6 md:h-6 rounded-full glass border-cyan-500/50 flex items-center justify-center">
-                <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-cyan-500" />
+              {/* Left: Company & Period */}
+              <div className="flex flex-col gap-1.5">
+                <h3 className="text-[22px] sm:text-[26px] lg:text-[30px] font-semibold leading-tight tracking-[-0.5px] text-[#344054]">
+                  {exp.company}
+                </h3>
+                <p className="text-[16px] md:text-[18px] font-normal tracking-[-0.3px] text-[#98a2b3]">
+                  {exp.period}
+                </p>
               </div>
 
-              <div className="glass p-6 md:p-8 rounded-[24px] md:rounded-[30px] border-white/5 hover:border-cyan-500/40 transition-all duration-500 group">
-                <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-4 md:mb-6 gap-2">
-                  <div>
-                    <h3 className="text-xl md:text-2xl font-black text-white group-hover:text-cyan-400 transition-colors duration-500">{exp.role}</h3>
-                    <p className="text-cyan-400 font-bold text-sm md:text-base">{exp.company}</p>
-                  </div>
-                  <span className="px-3 py-1 rounded-full bg-white/5 text-[10px] md:text-xs text-gray-400 border border-white/5 h-fit whitespace-nowrap self-start">
-                    {exp.period}
-                  </span>
-                </div>
+              {/* Center: Dashed Line + Dot */}
+              <div className="hidden md:flex flex-col items-center relative h-full">
+                <img
+                  src={
+                    exp.dotType === 'orange'
+                      ? '/assets/figma/exp-dot-orange.svg'
+                      : '/assets/figma/exp-dot-dark.svg'
+                  }
+                  alt=""
+                  className="w-10 h-10 relative z-10 shrink-0"
+                />
+                {!isLast && (
+                  <div className="w-[2px] flex-1 min-h-[140px] border-l-2 border-dashed border-[#1d2939]/40 my-1" />
+                )}
+              </div>
 
-                <ul className="space-y-3 md:space-y-4">
-                  {exp.points.map((point, j) => (
-                    <li key={j} className="text-gray-400 text-xs md:text-sm leading-relaxed flex gap-3">
-                      <span className="text-cyan-500 mt-1.5 font-bold">•</span>
-                      {point}
+              {/* Right: Role & All Resume Bullet Points */}
+              <div className="flex flex-col gap-2.5">
+                <h4 className="text-[22px] sm:text-[26px] lg:text-[30px] font-semibold leading-tight tracking-[-0.5px] text-[#344054]">
+                  {exp.role}
+                </h4>
+                <ul className="flex flex-col gap-2">
+                  {exp.points.map((point, pIdx) => (
+                    <li
+                      key={pIdx}
+                      className="flex items-start gap-2.5 text-[14px] md:text-[15.5px] font-medium leading-[1.45] tracking-[-0.2px] text-[#667085]"
+                    >
+                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#fd853a] shrink-0" />
+                      <span>{point}</span>
                     </li>
                   ))}
                 </ul>
-
-                {exp.certificate && (
-                  <div className="mt-6 pt-6 border-t border-white/5">
-                    <a
-                      href={exp.certificate}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-xs font-bold text-cyan-400 hover:text-cyan-300 transition-colors uppercase tracking-wider group"
-                    >
-                      View Certificate
-                      <svg className="w-3 h-3 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                      </svg>
-                    </a>
-                  </div>
-                )}
               </div>
-            </motion.div>
-          ))}
-        </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );
