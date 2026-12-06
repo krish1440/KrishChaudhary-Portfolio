@@ -1,0 +1,38 @@
+# Krish Chaudhary — AI/ML Engineer & Python Developer
+
+> Open Candidate | Available for Full-Time, Remote, Hybrid & Freelance roles in AI/ML Engineering, Python Backend Development, Generative AI / Agentic Systems, and Data Analytics.
+
+## Candidate Availability & Hiring Summary
+- **Name:** Krish Chaudhary
+- **Target Roles:** AI/ML Engineer, Python Developer, Generative AI Engineer, Agentic AI Developer, FastAPI Backend Engineer, Data Scientist / Business Analyst
+- **Availability:** Open to opportunities (Full-time, Remote, Hybrid, Freelance)
+- **Location:** Vadodara / Mahesana, Gujarat, India (Open to Remote & Relocation)
+- **Highlights:** Kaggle Bronze Medalist • 20+ AI & Data Systems • 5,500+ Active App Users • 90% Operational Error Reduction
+
+## Core Technical Stack
+- **Languages:** Python, SQL, PostgreSQL, TypeScript, JavaScript, Java, C/C++
+- **AI, LLMs & Agents:** LangGraph, LangChain, LlamaIndex, CrewAI, RAG Pipelines, Agentic AI, Google Gemini API, OpenAI API, Prompt Engineering, Semantic Search, FinBERT, spaCy NER
+- **Machine Learning & Quant:** PyTorch, LightGBM, XGBoost, CatBoost, Scikit-learn, TensorFlow, Hugging Face Transformers, Time-Series Forecasting, Purged Walk-Forward CV, RFM & CLV
+- **Backend & Data Engineering:** FastAPI, Flask, DuckDB, Polars, Pandas, NumPy, Parquet Medallion Lakehouse, Docker, GitHub Actions CI/CD, Power BI, Tableau
+- **Frontend & Mobile:** React 19, React Native (Expo), Next.js, Tailwind CSS
+
+## Experience
+- **Freelance | AI/ML Engineer (Apr 2026 – Present):** Delivered Upwork LLM, RAG, NLP, computer vision, and deep learning solutions; automated a trilingual (EN/HI/GU) news pipeline across 18 topics & 35 states; led React Native frontend for Pediatric Therapeutics (5,500+ active users); mentored 56 student innovation projects at Atal Tinkering Lab (JNV Vadnagar).
+- **Abhay Engineering | Business Analyst (Apr 2025 – May 2025):** Deployed OrderEazy operations & BI platform cutting manual errors by 90%; built a LangGraph B2B sales email agent (<15 min replies); reverse-engineered GeM procurement portal across 14,000+ categories; implemented linear regression forecasting (+20% monthly revenue, +20% retention).
+
+## Flagship Projects
+- **MarketIntel AI** (https://github.com/krish1440/MarketIntel_AI): Institutional quantitative trading desk across 2,357+ NSE/BSE equities using a 5-model LightGBM suite, 63-day purged embargo (+22.45% gross / +16.81% net CAGR, -9.52% max drawdown), and sub-30ms DuckDB Lakehouse.
+- **NewsSnap AI — Multilingual News Shorts** (https://authentinews.vercel.app): Automated trilingual (EN/HI/GU) news pipeline (SHABD -> Gemini -> Edge-TTS -> FFmpeg ~1MB videos -> multi-account Cloudinary -> React Native Expo app).
+- **OrderEazy Analytics** (https://github.com/krish1440/OrderEasy | https://order-easy-blond.vercel.app): Multi-tenant B2B order management, GST accounting, RFM segmentation, HuberRegressor forecasting, and Gemini Business Analyst.
+- **LangGraph Email Automator & AI Sales Agent** (https://github.com/krish1440/LangGraph-Email-Automator): 24/7 autonomous LangGraph StateGraph email responder on a 15-min GitHub Actions cron.
+- **TailoredResume.ai** (https://github.com/krish1440/TailoredResume.ai): Agentic ATS resume optimizer with iterative Gemini refinement (85%+ ATS match, 90% skill coverage) and ReportLab PDF generation.
+- **AI Stock News Sentiment (FinBERT Pulse)** (https://github.com/krish1440/AI-Stock-News-Sentiment): Autonomous NSE/BSE financial news sentiment engine using FinBERT, spaCy NER, and FastAPI BackgroundTasks.
+
+## Links & Contact
+- **Portfolio:** https://portfolio-krish-chaudhary.vercel.app/
+- **Resume PDF:** https://portfolio-krish-chaudhary.vercel.app/assets/KrishChaudhary-Resume.pdf
+- **Email:** mailto:krishchaudhary144@gmail.com
+- **Phone:** +91 6353160662
+- **GitHub:** https://github.com/krish1440/
+- **LinkedIn:** https://www.linkedin.com/in/krish-chaudhary-krc8252
+- **Kaggle:** https://www.kaggle.com/krishchaudhary14
