@@ -30,7 +30,7 @@ const WhyHireMe: React.FC<WhyHireMeProps> = ({ onOpenResume }) => {
     >
       <div className="max-w-[1299px] mx-auto grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-8">
         {/* Left: Portrait with Interactive Radial Glow, Rotating Rings & Floating Tech Badges */}
-        <div className="group relative flex items-center justify-center w-full max-w-[480px] h-[340px] sm:h-[400px] lg:h-[430px] mx-auto cursor-pointer">
+        <div className="group relative flex items-center justify-center w-full max-w-[480px] h-[310px] sm:h-[400px] lg:h-[430px] mx-auto cursor-pointer scale-90 sm:scale-100">
           {/* Warm Orange Glow Aura on Hover */}
           <div
             aria-hidden="true"
@@ -125,11 +125,11 @@ const WhyHireMe: React.FC<WhyHireMeProps> = ({ onOpenResume }) => {
             </div>
           </div>
 
-          <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4 w-full sm:w-auto">
             <button
               type="button"
               onClick={scrollToContact}
-              className="px-7 md:px-10 py-4 md:py-5 rounded-[28px] border border-[#151515] text-[#151515] hover:bg-[#151515] hover:text-white transition-colors text-[18px] md:text-[22px] font-semibold tracking-[-0.4px] whitespace-nowrap cursor-pointer"
+              className="px-6 sm:px-8 md:px-10 py-3.5 sm:py-4 md:py-5 rounded-[28px] border border-[#151515] text-[#151515] hover:bg-[#151515] hover:text-white transition-colors text-[16px] sm:text-[18px] md:text-[22px] font-semibold tracking-[-0.4px] whitespace-nowrap cursor-pointer"
             >
               Hire me
             </button>
@@ -137,9 +137,9 @@ const WhyHireMe: React.FC<WhyHireMeProps> = ({ onOpenResume }) => {
             <button
               type="button"
               onClick={onOpenResume}
-              className="inline-flex items-center gap-2.5 px-6 md:px-8 py-4 md:py-5 rounded-[28px] bg-[#fd853a] hover:bg-[#fb6514] text-white transition-colors text-[18px] md:text-[22px] font-semibold tracking-[-0.4px] whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 sm:px-7 md:px-8 py-3.5 sm:py-4 md:py-5 rounded-[28px] bg-[#fd853a] hover:bg-[#fb6514] text-white transition-colors text-[16px] sm:text-[18px] md:text-[22px] font-semibold tracking-[-0.4px] whitespace-nowrap cursor-pointer"
             >
-              <Download className="w-5 h-5 shrink-0" />
+              <Download className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
               <span>Download Resume</span>
             </button>
           </div>

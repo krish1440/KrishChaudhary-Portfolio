@@ -259,23 +259,23 @@ const Hero: React.FC = () => {
           />
 
           {/* Floating Glass Action Pill */}
-          <div className="absolute bottom-[28px] md:bottom-[42px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 h-[72px] md:h-[82px] p-[10px] rounded-[50px] bg-white/15 backdrop-blur-md border border-white/30 shadow-lg w-[320px] sm:w-[367px]">
+          <div className="absolute bottom-[18px] sm:bottom-[28px] md:bottom-[42px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 h-[64px] sm:h-[72px] md:h-[82px] p-2 sm:p-[10px] rounded-[50px] bg-white/15 backdrop-blur-md border border-white/30 shadow-lg w-[92%] max-w-[367px]">
             <button
               type="button"
               onClick={() => scrollTo('#portfolio')}
-              className="flex items-center justify-center gap-1.5 bg-[#fd853a] hover:bg-[#fb6514] transition-colors border-[0.5px] border-[#d0d5dd] rounded-[60px] h-full px-5 w-[180px] sm:w-[208px] text-white text-[20px] sm:text-[25.69px] font-medium tracking-[-0.38px] cursor-pointer"
+              className="flex items-center justify-center gap-1.5 bg-[#fd853a] hover:bg-[#fb6514] transition-colors border-[0.5px] border-[#d0d5dd] rounded-[60px] h-full px-4 sm:px-5 w-[56%] sm:w-[208px] text-white text-[17px] sm:text-[22px] md:text-[25.69px] font-medium tracking-[-0.38px] cursor-pointer"
             >
               <span>Portfolio</span>
               <img
                 src="/assets/figma/arrow-up-right-white.svg"
                 alt=""
-                className="w-8 h-8 sm:w-[42px] sm:h-[42px]"
+                className="w-6 h-6 sm:w-8 sm:h-8 md:w-[42px] md:h-[42px]"
               />
             </button>
             <button
               type="button"
               onClick={() => scrollTo('#contact')}
-              className="flex-1 flex items-center justify-center h-full rounded-[60px] text-white hover:text-[#fd853a] transition-colors text-[20px] sm:text-[25.69px] font-light tracking-[-0.38px] cursor-pointer"
+              className="flex-1 flex items-center justify-center h-full rounded-[60px] text-white hover:text-[#fd853a] transition-colors text-[17px] sm:text-[22px] md:text-[25.69px] font-light tracking-[-0.38px] cursor-pointer"
             >
               Hire me
             </button>

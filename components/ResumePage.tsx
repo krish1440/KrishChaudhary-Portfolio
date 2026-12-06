@@ -59,13 +59,18 @@ const ResumePage: React.FC<ResumePageProps> = ({ onBack }) => {
         </div>
 
         {/* Embedded PDF Viewer */}
-        <div className="w-full h-[78vh] min-h-[600px] rounded-[24px] overflow-hidden border border-[#e4e7ec] bg-[#f2f4f7] shadow-lg">
+        <div className="w-full h-[65vh] sm:h-[75vh] md:h-[78vh] min-h-[440px] sm:min-h-[600px] rounded-[24px] overflow-hidden border border-[#e4e7ec] bg-[#f2f4f7] shadow-lg">
           <iframe
             src={`${RESUME_URL}#view=FitH`}
             title="Krish Chaudhary Resume"
             className="w-full h-full border-0"
           />
         </div>
+        <p className="sm:hidden text-xs text-center text-[#667085]">
+          On mobile browsers, use <strong>Open in New Tab</strong> or{' '}
+          <strong>Download Resume</strong> above if the inline PDF preview does
+          not scroll.
+        </p>
       </div>
     </div>
   );

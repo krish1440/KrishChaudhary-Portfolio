@@ -105,7 +105,7 @@ const Services: React.FC<ServicesProps> = ({
                     onMouseEnter={() => setHoveredIdx(index)}
                     onMouseLeave={() => setHoveredIdx(null)}
                     onClick={() => setSelectedService(service)}
-                    className={`group relative rounded-[28px] overflow-hidden border transition-all duration-300 cursor-pointer flex flex-col justify-between min-h-[340px] md:min-h-[365px] backdrop-blur-md ${
+                    className={`group relative rounded-[28px] overflow-hidden border transition-all duration-300 cursor-pointer flex flex-col justify-between min-h-[340px] md:min-h-[365px] backdrop-blur-md md:last:col-span-2 lg:last:col-span-1 ${
                       isHighlighted
                         ? 'bg-[#fd853a] border-[#fd853a] -translate-y-1 shadow-2xl'
                         : 'bg-white/10 border-white/15 hover:border-white/35'

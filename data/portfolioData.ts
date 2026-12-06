@@ -51,11 +51,11 @@ export const SERVICES: ServiceItem[] = [
     title: 'Machine Learning & AI',
     image: '/assets/services/ml-ai.jpg',
     description:
-      'Custom predictive models, computer vision, and deep learning pipelines.',
+      'Production ML, NLP, and forecasting models—spanning Freelance Upwork AI/ML builds, Abhay Engineering sales forecasting (+20% revenue), and 2,357+ equity LightGBM systems.',
     deliverables: [
-      'End-to-end feature engineering, purged validation & anti-leakage pipelines',
-      'Custom classification, ranking, and time-series forecasting models',
-      'Production FastAPI inference endpoints with Docker deployment',
+      'Freelance (Upwork): Custom LLM, RAG, NLP, computer vision & deep learning pipelines in PyTorch and LangChain',
+      'Abhay Engineering: Linear regression sales forecasting & demand analytics (+20% monthly revenue)',
+      'Quant & NLP: Purged walk-forward LightGBM ensembles & FinBERT sentiment engines via FastAPI',
     ],
     tech: ['Python', 'PyTorch', 'LightGBM', 'Scikit-learn', 'FinBERT', 'FastAPI'],
     projectIds: ['marketintel', 'stock-sentiment'],
@@ -65,25 +65,25 @@ export const SERVICES: ServiceItem[] = [
     title: 'Application Development',
     image: '/assets/services/genai-rag.jpg',
     description:
-      'Production-ready mobile and web apps with React Native, FastAPI, and AI workflows.',
+      'End-to-end mobile & web apps—including React Native frontend leadership for Pediatric Therapeutics (5,500+ users), NewsSnap trilingual shorts, and OrderEazy B2B operations.',
     deliverables: [
-      'Cross-platform React Native (Expo) mobile apps & React/TypeScript web UIs',
-      'LLM, RAG, and LangGraph agentic automation workflows',
-      'Push notifications, cloud media optimization & scalable REST APIs',
+      'Freelance (Pediatric Therapeutics): Led complete React Native UI & client-side logic for 5,500+ active users',
+      'Freelance (NewsSnap): Automated EN/HI/GU news shorts app with Edge-TTS, FFmpeg (~1MB) & 2-stage FCM',
+      'Abhay Engineering: Deployed OrderEazy B2B order & delivery tracking platform across daily operations',
     ],
     tech: ['React Native', 'React', 'TypeScript', 'FastAPI', 'LangGraph', 'Gemini'],
-    projectIds: ['newssnap', 'langgraph-email', 'tailored-resume'],
+    projectIds: ['newssnap', 'ordereazy', 'langgraph-email'],
   },
   {
     id: 'data-bi',
     title: 'Data Analytics & BI',
     image: '/assets/services/data-bi.jpg',
     description:
-      'Interactive Power BI / Tableau dashboards, EDA, and business forecasting.',
+      'Actionable BI dashboards & operations analytics—cutting manual errors by 90% and lifting retention by 20% at Abhay Engineering, plus sub-30ms DuckDB analytics.',
     deliverables: [
-      'RFM customer segmentation, CLV modeling & churn/retention tracking',
-      'Automated GST billing, revenue forecasting & executive PDF/Excel exports',
-      'High-speed SQL / DuckDB / Power BI dashboards for decision-makers',
+      'Abhay Engineering: OrderEazy BI with RFM segmentation, CLV tracking (+20% retention) & 90% error reduction',
+      'Abhay Engineering: Gemini Business Analyst summaries (-70% reporting time) & automated PDF/Excel exports',
+      'High-Speed Analytics: Polars, DuckDB & Power BI dashboards across 1.5M+ agricultural & market records',
     ],
     tech: ['Python', 'Pandas', 'DuckDB', 'Polars', 'PostgreSQL', 'Power BI'],
     projectIds: ['ordereazy', 'marketintel'],
@@ -93,14 +93,14 @@ export const SERVICES: ServiceItem[] = [
     title: 'Python & AI Web Apps',
     image: '/assets/services/python-apps.jpg',
     description:
-      'Scalable web apps and APIs built with Python, FastAPI, Streamlit, and React.',
+      'Autonomous Python backends & agents—powering Abhay Engineering B2B LangGraph email replies (<15m) & GeM 14,000+ category tender alerts, plus Freelance AI APIs.',
     deliverables: [
-      'Async FastAPI backends with authentication, background workers & webhooks',
-      'Automated scraping, email triage & procurement alert pipelines',
-      'CI/CD containerization and low-cost serverless/cloud deployment',
+      'Abhay Engineering: LangGraph B2B sales email agent (<15 min replies) & GeM 14,000+ category tender tracker',
+      'Freelance: Automated 500-story/cycle news ingestion & Dockerized FastAPI services on GitHub Actions',
+      'Production APIs: Async FastAPI, JWT/session auth, ReportLab PDFs & zero-downtime cloud deployment',
     ],
-    tech: ['Python', 'FastAPI', 'Docker', 'PostgreSQL', 'GitHub Actions', 'React'],
-    projectIds: ['ordereazy', 'langgraph-email', 'tailored-resume'],
+    tech: ['Python', 'FastAPI', 'LangGraph', 'Docker', 'PostgreSQL', 'GitHub Actions'],
+    projectIds: ['langgraph-email', 'ordereazy', 'tailored-resume'],
   },
 ];
 
