@@ -25,6 +25,8 @@ const Services: React.FC<ServicesProps> = ({
 
   useEffect(() => {
     if (hoveredIdx !== null || selectedService !== null) return;
+    // Keep stacked mobile service cards stationary; auto-slide on tablet/desktop
+    if (typeof window !== 'undefined' && window.innerWidth < 768) return;
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % SERVICES.length);
     }, 1500);

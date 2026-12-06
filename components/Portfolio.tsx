@@ -15,9 +15,11 @@ const Portfolio: React.FC<PortfolioProps> = ({ onSelectProject }) => {
 
   useEffect(() => {
     if (showAll || isHovered || totalSlides <= 1) return;
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+    const intervalMs = isMobile ? 2000 : 1500;
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % totalSlides);
-    }, 1500);
+    }, intervalMs);
     return () => clearInterval(timer);
   }, [showAll, isHovered, totalSlides]);
   const visibleProjects = showAll

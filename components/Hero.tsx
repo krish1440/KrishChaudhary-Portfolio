@@ -162,11 +162,11 @@ const Hero: React.FC = () => {
       id="home"
       className="relative w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[71px] pt-3 md:pt-4 overflow-hidden"
     >
-      {/* Top Greeting + Headline (sits behind portrait; lifted slightly; slides & fades up on hover) */}
+      {/* Top Greeting + Headline (sits behind portrait; lifted slightly; slides & fades up on hover/tap) */}
       <div
         className={`relative flex flex-col items-center text-center z-0 transition-all duration-500 ease-out ${
           isHovered
-            ? 'lg:-translate-y-8 lg:opacity-0 lg:pointer-events-none'
+            ? '-translate-y-6 lg:-translate-y-8 opacity-0 pointer-events-none'
             : 'translate-y-0 opacity-100'
         }`}
       >
@@ -231,10 +231,11 @@ const Hero: React.FC = () => {
           </p>
         </div>
 
-        {/* Center Portrait + Orange Arch + Hover Doodle Burst + Glass CTA Pill */}
+        {/* Center Portrait + Orange Arch + Hover/Tap Doodle Burst + Glass CTA Pill */}
         <div
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
+          onClick={() => setIsHovered((prev) => !prev)}
           className="lg:col-span-6 relative flex flex-col items-center justify-end order-1 lg:order-2 cursor-pointer"
         >
           {/* Purple Doodle Burst (Reveals on Hover behind portrait) */}

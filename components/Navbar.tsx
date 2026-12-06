@@ -24,10 +24,15 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
   const [visible, setVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const hideTimerRef = useRef<number | null>(null);
+  const lastScrollY = useRef<number>(0);
 
   useEffect(() => {
+    lastScrollY.current = window.scrollY;
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
     const showAndScheduleHide = () => {
-      const scrolled = window.scrollY > 40;
+      const currentY = window.scrollY;
+      const scrolled = currentY > 40;
       setIsScrolled(scrolled);
       setVisible(true);
 
@@ -42,18 +47,31 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
       }
     };
 
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      // Ignore tiny <10px layout shifts so mobile never enters a hide/show loop
+      if (currentY <= 40 || Math.abs(currentY - lastScrollY.current) > 10) {
+        lastScrollY.current = currentY;
+        showAndScheduleHide();
+      }
+    };
+
     const handleMouseMove = (e: MouseEvent) => {
       if (e.clientY <= 110 || window.scrollY <= 40) {
         showAndScheduleHide();
       }
     };
 
-    window.addEventListener('scroll', showAndScheduleHide, { passive: true });
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    if (isFinePointer) {
+      window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    }
 
     return () => {
-      window.removeEventListener('scroll', showAndScheduleHide);
-      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('scroll', handleScroll);
+      if (isFinePointer) {
+        window.removeEventListener('mousemove', handleMouseMove);
+      }
       if (hideTimerRef.current !== null) {
         window.clearTimeout(hideTimerRef.current);
       }

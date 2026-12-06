@@ -6,6 +6,7 @@ interface ResumePageProps {
 }
 
 const RESUME_URL = '/assets/KrishChaudhary-Resume.pdf';
+const RESUME_PREVIEW_IMG = '/assets/resume-preview.png';
 
 const ResumePage: React.FC<ResumePageProps> = ({ onBack }) => {
   useEffect(() => {
@@ -58,19 +59,23 @@ const ResumePage: React.FC<ResumePageProps> = ({ onBack }) => {
           </p>
         </div>
 
-        {/* Embedded PDF Viewer */}
-        <div className="w-full h-[65vh] sm:h-[75vh] md:h-[78vh] min-h-[440px] sm:min-h-[600px] rounded-[24px] overflow-hidden border border-[#e4e7ec] bg-[#f2f4f7] shadow-lg">
+        {/* Mobile Resume Preview (High-res rendered page so mobile browsers always display it) */}
+        <div className="block md:hidden w-full rounded-[20px] overflow-hidden border border-[#e4e7ec] bg-white shadow-lg">
+          <img
+            src={RESUME_PREVIEW_IMG}
+            alt="Krish Chaudhary Resume Preview"
+            className="w-full h-auto block"
+          />
+        </div>
+
+        {/* Desktop / Laptop Embedded PDF Viewer */}
+        <div className="hidden md:block w-full h-[78vh] min-h-[600px] rounded-[24px] overflow-hidden border border-[#e4e7ec] bg-[#f2f4f7] shadow-lg">
           <iframe
             src={`${RESUME_URL}#view=FitH`}
             title="Krish Chaudhary Resume"
             className="w-full h-full border-0"
           />
         </div>
-        <p className="sm:hidden text-xs text-center text-[#667085]">
-          On mobile browsers, use <strong>Open in New Tab</strong> or{' '}
-          <strong>Download Resume</strong> above if the inline PDF preview does
-          not scroll.
-        </p>
       </div>
     </div>
   );
